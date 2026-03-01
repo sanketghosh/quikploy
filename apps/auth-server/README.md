@@ -1,1 +1,1 @@
-# Quickploy - API
+# Quikploy - Auth Server
