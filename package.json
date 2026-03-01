@@ -1,0 +1,18 @@
+{
+  "name": "quikploy",
+  "version": "1.0.0",
+  "description": "Static site deployment platform built with open source tools.",
+  "scripts": {
+    "start:web": "pnpm --filter web dev",
+    "start:auth-server": "pnpm --filter auth-server dev",
+    "start": "pnpm -r --parallel --filter web --filter auth-server dev",
+    "build": "pnpm recursive run build",
+    "test": "pnpm recursive run test",
+    "build:better-auth": "pnpm run --filter @quikploy/better-auth build",
+    "build:database": "pnpm run --filter @quikploy/database build"
+  },
+  "keywords": [],
+  "author": "github.com/sanketghosh",
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.0"
+}

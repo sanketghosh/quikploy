@@ -1,0 +1,26 @@
+###
+GET http://localhost:3000/api/v1/health-check
+
+
+### Register/Sign-up 
+POST http://localhost:3000/api/auth/sign-up/email
+Content-Type: application/json
+
+{
+   	"name": "Kate Mason",
+	"email": "kate@mail.com",
+	"password": "123456789"
+}
+
+### 
+POST http://localhost:3000/api/auth/sign-in/email
+Content-Type: application/json
+
+{
+	"email": "kate@mail.com",
+	"password": "123456789"
+}
+
+### 
+GET http://localhost:3000/api/auth/get-session
+Content-Type: application/json
