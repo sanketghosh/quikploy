@@ -1,5 +1,13 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { Dashboard, Deploy, Landing, Profile, SignIn, SignUp } from "@/pages";
+import {
+  Create,
+  Dashboard,
+  Deploy,
+  Landing,
+  Profile,
+  SignIn,
+  SignUp,
+} from "@/pages";
 import { AuthLayout, MainLayout } from "@/layouts";
 import { PublicRoute } from "./components/route-guard/public-route";
 import { ProtectedRoute } from "./components/route-guard/protected-route";
@@ -53,8 +61,12 @@ export default function App() {
           element: <Dashboard />,
         },
         {
-          path: "/deploy",
+          path: "/deploy/:id",
           element: <Deploy />,
+        },
+        {
+          path: "/create",
+          element: <Create />,
         },
         {
           path: "/profile",

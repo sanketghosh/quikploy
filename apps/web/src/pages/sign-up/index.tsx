@@ -37,7 +37,7 @@ export function SignUp() {
         description: "You have been signed in.",
       });
       setInterval(() => {}, 1000);
-      navigate("/");
+      navigate("/dashboard");
     },
     onError: (error) => {
       toast.add({

@@ -2,7 +2,7 @@ import { API_BASE_URL } from "@/constants";
 import axios from "axios";
 
 export const AxiosAPI = axios.create({
-  baseURL: API_BASE_URL,
+  // baseURL: API_BASE_URL,
   timeout: 5000,
   headers: {
     "Content-Type": "application/json",

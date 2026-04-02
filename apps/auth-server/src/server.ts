@@ -19,7 +19,7 @@ const server = serve({
   port: ProcessEnv.PORT,
 });
 
-log(`Server is running on http://localhost:${ProcessEnv.PORT}`);
+log(`[AUTH SERVER] is running on http://localhost:${ProcessEnv.PORT}`);
 log(
   `To get the auth docs visit: http://localhost:${ProcessEnv.PORT}/api/auth/reference`
 );

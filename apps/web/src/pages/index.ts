@@ -4,7 +4,8 @@ import { Landing } from "@/pages/landing";
 import { lazy } from "react";
 
 const Dashboard = lazy(() => import("./dashboard"));
-const Deploy = lazy(() => import("./deploy"));
+const Create = lazy(() => import("./create"));
 const Profile = lazy(() => import("./profile"));
+const Deploy = lazy(() => import("./deploy"));
 
-export { SignUp, Landing, SignIn, Dashboard, Deploy, Profile };
+export { SignUp, Landing, SignIn, Dashboard, Deploy, Profile, Create };

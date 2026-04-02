@@ -16,7 +16,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Link
-            to={"/deploy"}
+            to={"/create"}
             className={cn(
               Button.buttonVariants({
                 variant: "primary",
@@ -24,7 +24,7 @@ export function Header() {
               }),
             )}
           >
-            Deploy
+            Create
             <PhosphorIconsSSR.ArrowUpRightIcon />
           </Link>
           <Link

@@ -1,6 +1,7 @@
-import type { ProjectDataType } from "@/data/project-data";
+import type { ProjectDataType } from "@/types";
 import { extractRepoSlug } from "@/utils/extract-repo-slug";
 import { stripProtocol } from "@/utils/strip-protocol";
+import { cn } from "@quikploy/ui/cn";
 import { Badge, Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
 import { Link } from "react-router-dom";
 
@@ -11,34 +12,47 @@ type ProjectCardPropsType = {
 export function ProjectCard({ d }: ProjectCardPropsType) {
   return (
     <div
-      key={d.githubURL + d.appURL}
+      key={d.gitRepoURL + d.subdomain}
       className="border-kumo-ring/50 space-y-4 rounded-md border p-4"
     >
       <div className="flex items-center gap-3">
         <div className="bg-kumo-brand-hover text-kumo-base flex size-10 shrink-0 items-center justify-center rounded-md text-xl font-semibold uppercase select-none">
-          {d.appName.charAt(0)}
+          {d.projectName.charAt(0)}
         </div>
         <div className="leading-tight">
-          <h1 className="line-clamp-1 text-lg font-semibold">{d.appName}</h1>
+          <h1 className="line-clamp-1 text-lg font-semibold">
+            {d.projectName}
+          </h1>
           <Link
-            to={d.appURL}
-            className="text-kumo-brand-hover line-clamp-1 text-base font-medium"
+            to={d.subdomain}
+            className="text-kumo-brand-hover line-clamp-1 text-sm font-medium md:text-base"
           >
-            {stripProtocol(d.appURL)}
+            {stripProtocol(d.customDomain ? d.customDomain : d.subdomain)}
+            .quikploy.com
           </Link>
         </div>
       </div>
       <Badge.Badge variant="secondary" className="gap-1 text-base">
         <PhosphorIconsSSR.GithubLogoIcon />
-        {extractRepoSlug(d.githubURL)}
+        {extractRepoSlug(d.gitRepoURL)}
       </Badge.Badge>
 
       <p className="text-sm">
-        Last deployed on {d.lastDeployedDate.toLocaleDateString()}
+        Created on {new Date(d.createdAt).toDateString()}
       </p>
 
       <div className="flex items-center justify-between">
-        <Button.Button>View Deployment</Button.Button>
+        {/* <Button.Button>View Deployment</Button.Button> */}
+        <Link
+          to={`/deploy/${d.id}`}
+          className={cn(
+            Button.buttonVariants({
+              size: "base",
+            }),
+          )}
+        >
+          View Deployment
+        </Link>
 
         <Button.Button
           shape="square"

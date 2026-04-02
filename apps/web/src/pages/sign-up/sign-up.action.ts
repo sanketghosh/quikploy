@@ -15,21 +15,12 @@ export const signUpAction = async (payload: SignUpFormValues) => {
 
   const { name, email, password } = parsed.data;
 
-  console.log("@@SIGN UP PAYLOAD: ", { name, email, password });
-
-  /*  const res = await authClient.signUp.email({
+  const res = await authClient.signUp.email({
     name: name,
     email: email,
     password: password,
     image: "",
     callbackURL: "/dashboard",
-  }); */
-
-  const res = await AxiosAPI.post("/api/auth/sign-up/email", payload);
-  /* 
-  if (!res || res?.error) {
-    throw new Error(res?.error?.message ?? "Signup failed. Please try again.");
-  } */
-
+  });
   return res;
 };

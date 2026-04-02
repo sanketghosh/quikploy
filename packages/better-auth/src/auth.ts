@@ -22,6 +22,7 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 7,
   },
   trustedOrigins: [
+    "*",
     "http://localhost:3000",
     "http://localhost:3001",
     "http://localhost:3002",

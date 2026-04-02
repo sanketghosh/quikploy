@@ -25,3 +25,14 @@ export type AuthErrorType = {
   status: number;
   statusText: string;
 } | null;
+
+export type ProjectDataType = {
+  id: string;
+  userId: string;
+  createdAt: Date;
+  updatedAt: Date;
+  projectName: string;
+  gitRepoURL: string;
+  subdomain: string;
+  customDomain: string;
+};
