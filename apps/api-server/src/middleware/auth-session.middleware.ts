@@ -11,7 +11,7 @@ export const authSessionMiddleware = createMiddleware<HonoEnv>(
       headers: c.req.raw.headers,
     });
 
-    console.log(c.req.raw.headers);
+    // console.log(c.req.raw.headers);
     // console.log("Session: ", session);
 
     if (!session) {

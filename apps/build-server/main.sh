@@ -1,25 +1,24 @@
 #!/bin/bash
 set -e
 
-echo "Build server started"
+echo "🚀 Builder started"
 
-if [ -z "$GIT_REPOSITORY_URL" ]; then
-    echo "Missing GIT_REPOSITORY_URL"
-    exit
+echo "Repo: $GIT_REPOSITORY_URL"
+echo "Project: $PROJECT_ID"
+echo "Deployment: $DEPLOYMENT_ID"
+
+git clone "$GIT_REPOSITORY_URL" /home/app/output
+
+cd /home/app/output
+
+if [ -f package-lock.json ]; then
+  npm ci
+else
+  npm install
 fi
 
-echo "Cloning repository"
-git clone --depth 1 "GIT_REPOSITORY_URL" /app/output
-
-cd /app/output
-
-echo "Installing dependencies"
-npm install
-
-echo "Building project"
 npm run build
 
-echo "Running uploader"
-node /app/dist/index.js
+node /home/app/dist/uploader.js
 
-echo "Build complete"
+echo "✅ Build finished"

@@ -1,1 +1,0 @@
-# Quikploy - Auth Server

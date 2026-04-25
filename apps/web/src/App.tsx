@@ -1,4 +1,8 @@
+// packages
+import { useEffect } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
+// local modules
 import {
   Create,
   Dashboard,
@@ -9,10 +13,11 @@ import {
   SignUp,
 } from "@/pages";
 import { AuthLayout, MainLayout } from "@/layouts";
-import { PublicRoute } from "./components/route-guard/public-route";
-import { ProtectedRoute } from "./components/route-guard/protected-route";
-import { useSessionStore } from "./hooks/use-session-store";
-import { useEffect } from "react";
+import { useSessionStore } from "@/hooks/use-session-store";
+
+// components
+import { PublicRoute } from "@/components/route-guard/public-route";
+import { ProtectedRoute } from "@/components/route-guard/protected-route";
 
 export default function App() {
   const fetchSession = useSessionStore((s) => s.fetchSession);

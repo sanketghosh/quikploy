@@ -13,7 +13,7 @@ export function ProjectCard({ d }: ProjectCardPropsType) {
   return (
     <div
       key={d.gitRepoURL + d.subdomain}
-      className="border-kumo-ring/50 space-y-4 rounded-md border p-4"
+      className="border-kumo-ring/50 bg-kumo-base space-y-4 rounded-xl border p-4"
     >
       <div className="flex items-center gap-3">
         <div className="bg-kumo-brand-hover text-kumo-base flex size-10 shrink-0 items-center justify-center rounded-md text-xl font-semibold uppercase select-none">

@@ -1,6 +1,7 @@
 import { cn } from "@quikploy/ui/cn";
 import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
 import { Link } from "react-router-dom";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   return (
@@ -39,6 +40,7 @@ export function Header() {
           >
             <PhosphorIconsSSR.UserIcon size={20} />
           </Link>
+          <ThemeToggle />
         </div>
       </div>
     </header>

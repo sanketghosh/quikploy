@@ -59,6 +59,9 @@ importers:
       '@quikploy/database':
         specifier: workspace:*
         version: link:../../packages/database
+      '@quikploy/queue':
+        specifier: workspace:*
+        version: link:../../packages/queue
       '@quikploy/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
@@ -122,13 +125,44 @@ importers:
         version: 5.9.3
 
   apps/build-server:
+    dependencies:
+      '@aws-sdk/client-s3':
+        specifier: ^3.1000.0
+        version: 3.1000.0
+      bullmq:
+        specifier: ^5.71.1
+        version: 5.71.1
+      dockerode:
+        specifier: ^4.0.9
+        version: 4.0.9
+      ioredis:
+        specifier: ^5.10.1
+        version: 5.10.1
+      mime-types:
+        specifier: ^3.0.2
+        version: 3.0.2
+      tsx:
+        specifier: ^4.21.0
+        version: 4.21.0
     devDependencies:
+      '@quikploy/database':
+        specifier: workspace:*
+        version: link:../../packages/database
+      '@quikploy/queue':
+        specifier: workspace:*
+        version: link:../../packages/queue
       '@quikploy/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
       '@tsconfig/node22':
         specifier: ^22.0.2
         version: 22.0.5
+      '@types/dockerode':
+        specifier: ^4.0.1
+        version: 4.0.1
+      '@types/mime-types':
+        specifier: ^3.0.1
+        version: 3.0.1
       '@types/node':
         specifier: ^24.5.2
         version: 24.10.15
@@ -2049,6 +2083,9 @@ packages:
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
+
+  '@types/mime-types@3.0.1':
+    resolution: {integrity: sha512-xRMsfuQbnRq1Ef+C+RKaENOxXX87Ygl38W1vDfPHRku02TgQr+Qd8iivLtAMcR0KF5/29xlnFihkTlbqFrGOVQ==}
 
   '@types/node@18.19.130':
     resolution: {integrity: sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg==}
@@ -6084,6 +6121,8 @@ snapshots:
   '@types/estree@1.0.8': {}
 
   '@types/json-schema@7.0.15': {}
+
+  '@types/mime-types@3.0.1': {}
 
   '@types/node@18.19.130':
     dependencies:

@@ -35,6 +35,7 @@
     "@quikploy/better-auth": "workspace:*",
     "@quikploy/database": "workspace:*",
     "@quikploy/typescript-config": "workspace:*",
+    "@quikploy/queue": "workspace:*",
     "@tsconfig/node22": "^22.0.2",
     "@types/dockerode": "^4.0.1",
     "@types/node": "^24.5.2",

@@ -8,6 +8,7 @@ import { HonoEnv } from "@/types";
 import {
   BAD_REQUEST,
   CREATED,
+  NO_CONTENT,
   NOT_FOUND,
   OK,
 } from "@/constants/http-status-code";
@@ -18,6 +19,7 @@ import {
 } from "@/modules/project/project.schema";
 import { prisma } from "@quikploy/database";
 import { authSessionMiddleware } from "@/middleware";
+import { validateRepository } from "@/utils/validate-repo";
 
 const projectRoutes = new Hono<HonoEnv>();
 
@@ -26,6 +28,18 @@ projectRoutes.use("*", authSessionMiddleware);
 projectRoutes.post("/", zValidator("json", ProjectSchema), async (c) => {
   const user = c.get("user");
   const data = await c.req.valid("json");
+
+  const isValidRepo = await validateRepository(data.repo_url);
+
+  if (!isValidRepo) {
+    return c.json(
+      {
+        message:
+          "Repository is invalid, private, inaccessible, or does not exist.",
+      },
+      BAD_REQUEST
+    );
+  }
 
   const project = await prisma.project.create({
     data: {
@@ -132,6 +146,41 @@ projectRoutes.put(
     return c.json({
       data: updatedProject,
       message: "Project has been updated.",
+    });
+  }
+);
+
+projectRoutes.delete(
+  "/:id",
+  zValidator("param", ProjectIdSchema),
+  async (c) => {
+    const user = c.get("user");
+    const { id } = c.req.valid("param");
+
+    const project = await prisma.project.findFirst({
+      where: {
+        id,
+        userId: user.id,
+      },
+    });
+
+    if (!project) {
+      return c.json(
+        {
+          message: "Project not found.",
+        },
+        NOT_FOUND
+      );
+    }
+
+    await prisma.project.delete({
+      where: {
+        id,
+      },
+    });
+
+    return c.json({
+      message: "Project has been deleted.",
     });
   }
 );

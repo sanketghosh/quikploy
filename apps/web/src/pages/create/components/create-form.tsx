@@ -1,7 +1,6 @@
 "use client";
 
 // packages
-import { type Dispatch, type SetStateAction } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -41,7 +40,7 @@ export function CreateForm() {
     onSuccess: (res) => {
       toast.add({
         title: "SUCCESS!",
-        description: "Your app has been deployed.",
+        description: "Your app has been created.",
       });
 
       console.log(res.id);
@@ -50,7 +49,7 @@ export function CreateForm() {
     onError: () => {
       toast.add({
         title: "ERROR!",
-        description: "Deployment has been failed..",
+        description: "Couldn't create, something went wrong...",
       });
     },
   });

@@ -20,3 +20,15 @@ export const updateDeploySettings = async ({
   const res = await AxiosAPI.put(`${API_BASE_URL}/api/v1/projects/${id}`, data);
   return res.data.data;
 };
+
+export const deployProjectAction = async (id: string) => {
+  const res = await AxiosAPI.post(`${API_BASE_URL}/api/v1/deploy/${id}`);
+  console.log(res.data);
+
+  return res.data;
+};
+
+export const deleteProjectAction = async (id: string) => {
+  const res = await AxiosAPI.delete(`${API_BASE_URL}/api/v1/projects/${id}`);
+  return res.data;
+};

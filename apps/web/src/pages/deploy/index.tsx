@@ -10,6 +10,8 @@ import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
 
 // components
 import { DeploySettingsForm } from "@/pages/deploy/deploy-settings-form";
+import { DeployButton } from "./deploy-button";
+import { DeleteProjectButton } from "./delete-project-button";
 
 export default function Deploy() {
   const { id } = useParams<{ id: string }>();
@@ -34,6 +36,8 @@ export default function Deploy() {
     return <PhosphorIconsSSR.SpinnerIcon size={20} />;
   }
 
+  // console.log(data);
+
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="bg-kumo-interact/30 border-kumo-interact w-full space-y-2 rounded-md border p-4">
@@ -51,13 +55,12 @@ export default function Deploy() {
             shape="square"
             aria-label="project-settings"
             onClick={() => setShowSettings(!showSettings)}
+            type="button"
           >
             <PhosphorIconsSSR.GearIcon size={18} />
           </Button.Button>
-          <Button.Button variant="primary">
-            Deploy Project
-            <PhosphorIconsSSR.LightningIcon size={18} />
-          </Button.Button>
+          <DeployButton projectId={data?.id!} />
+          <DeleteProjectButton projectId={data?.id!} />
         </div>
       </div>
       {showSettings && (
