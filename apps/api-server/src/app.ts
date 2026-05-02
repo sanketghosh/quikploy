@@ -5,12 +5,12 @@ import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 
 // local modules
-import { globalErrorHandler } from "@/middleware";
 import {
   deployRoutes,
   healthCheckRoutes,
   projectRoutes,
 } from "@/modules/routes";
+import { globalErrorHandler } from "@/middleware";
 
 const app = new Hono();
 

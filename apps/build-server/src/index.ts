@@ -1,14 +1,25 @@
+import dotenv from "dotenv";
+import path from "path";
+
+dotenv.config({
+  path: ".env",
+});
+
 import { Worker } from "bullmq";
 import Docker from "dockerode";
-import { prisma } from "@quikploy/database";
 import IORedis from "ioredis";
-import dotenv from "dotenv";
+import { deploymentStatusUpdate } from "./deployment-status-update";
 
-dotenv.config();
+console.log("@@@DATABASE_URL =", process.env.DATABASE_URL);
 
 const docker = new Docker({
-  socketPath: "/var/run/docker.sock",
+  socketPath: "/home/sanket/.docker/desktop/docker.sock",
 });
+
+docker
+  .ping()
+  .then(() => console.log("docker running"))
+  .catch(console.error);
 
 const connection = new IORedis({
   host: "127.0.0.1",
@@ -32,14 +43,14 @@ const worker = new Worker(
     try {
       console.log("📝 Updating deployment status → PROGRESS");
 
-      await prisma.deployment.update({
+      /* await prisma.deployment.update({
         where: {
           id: deploymentId,
         },
         data: {
           deploymentStatus: "PROGRESS",
         },
-      });
+      }); */
 
       console.log("🐳 Creating Docker container...");
 
@@ -68,6 +79,11 @@ const worker = new Worker(
       console.log("▶️ Starting container...");
       await container.start();
 
+      await deploymentStatusUpdate({
+        deploymentId: deploymentId,
+        deploymentStatus: "PROGRESS",
+      });
+
       console.log("📜 Streaming container logs...");
 
       const stream = await container.logs({
@@ -91,13 +107,9 @@ const worker = new Worker(
 
       console.log(`📝 Updating deployment status → ${finalStatus}`);
 
-      await prisma.deployment.update({
-        where: {
-          id: deploymentId,
-        },
-        data: {
-          deploymentStatus: finalStatus,
-        },
+      await deploymentStatusUpdate({
+        deploymentId: deploymentId,
+        deploymentStatus: finalStatus,
       });
 
       console.log("✅ Deployment complete");
@@ -106,13 +118,9 @@ const worker = new Worker(
       console.error("❌ Worker Job Failed");
       console.error(error);
 
-      await prisma.deployment.update({
-        where: {
-          id: deploymentId,
-        },
-        data: {
-          deploymentStatus: "FAIL",
-        },
+      await deploymentStatusUpdate({
+        deploymentId: deploymentId,
+        deploymentStatus: "FAIL",
       });
 
       throw error;
@@ -120,6 +128,7 @@ const worker = new Worker(
   },
   {
     connection,
+    lockDuration: 10 * 60 * 1000, // 10 mins
     concurrency: 2,
   }
 );

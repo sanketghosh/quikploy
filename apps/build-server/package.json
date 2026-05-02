@@ -16,9 +16,6 @@
   "license": "MIT",
   "packageManager": "pnpm@10.15.0",
   "devDependencies": {
-    "@quikploy/database": "workspace:*",
-    "@quikploy/queue": "workspace:*",
-    "@quikploy/typescript-config": "workspace:*",
     "@tsconfig/node22": "^22.0.2",
     "@types/dockerode": "^4.0.1",
     "@types/mime-types": "^3.0.1",

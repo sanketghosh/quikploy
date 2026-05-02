@@ -21,7 +21,8 @@
   },
   "devDependencies": {
     "@quikploy/typescript-config": "workspace:*",
-    "@types/node": "^22.15.3",
+    "@types/node": "^22.19.13",
+    "@types/pg": "^8.20.0",
     "prisma": "^7.4.1"
   },
   "dependencies": {

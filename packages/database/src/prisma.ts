@@ -1,44 +1,44 @@
-/* import { PrismaClient } from "./generated/prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+import dotenv from "dotenv";
+import path from "path";
 
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
+dotenv.config({
+  path: "../../.env",
 });
 
-const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "./generated/prisma/client";
 
-export const prisma =
-  globalForPrisma.prisma ||
-  new PrismaClient({
-    adapter,
+declare global {
+  var prismaGlobal: PrismaClient | undefined;
+}
+
+function createPrisma() {
+  const DATABASE_URL = process.env.DATABASE_URL;
+
+  if (!DATABASE_URL) {
+    throw new Error("DATABASE_URL missing");
+  }
+
+  const adapter = new PrismaPg({
+    connectionString: DATABASE_URL,
   });
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
- */
+  return new PrismaClient({
+    adapter,
+  });
+}
 
+export const prisma = global.prismaGlobal ?? createPrisma();
+
+if (process.env.NODE_ENV !== "production") {
+  global.prismaGlobal = prisma;
+}
+/* import "dotenv/config";
 import { PrismaClient } from "./generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
-const DATABASE_URL = process.env.DATABASE_URL;
-
-if (!DATABASE_URL) {
-  throw new Error("DATABASE_URL is missing");
-}
-
 const adapter = new PrismaPg({
-  connectionString: DATABASE_URL,
+  connectionString: process.env.DATABASE_URL!,
 });
 
-const globalForPrisma = globalThis as unknown as {
-  prisma?: PrismaClient;
-};
-
-export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({
-    adapter,
-  });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+export const prisma = new PrismaClient({ adapter }); */

@@ -3,15 +3,17 @@ import { HonoEnv } from "@/types";
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 import { prisma } from "@quikploy/database";
-import { ProjectIdSchema } from "./deploy.schema";
+import { ProjectDeployStatusSchema, ProjectIdSchema } from "./deploy.schema";
 import { NOT_FOUND } from "@/constants/http-status-code";
 import { deployQueue } from "@quikploy/queue";
 
 const deployRoutes = new Hono<HonoEnv>();
 
-deployRoutes.use("*", authSessionMiddleware);
-
-deployRoutes.post("/:id", zValidator("param", ProjectIdSchema), async (c) => {
+deployRoutes.post(
+  "/:id",
+  authSessionMiddleware,
+  zValidator("param", ProjectIdSchema),
+  async (c) => {
   const user = c.get("user");
   const { id: projectId } = c.req.valid("param");
 
@@ -44,18 +46,30 @@ deployRoutes.post("/:id", zValidator("param", ProjectIdSchema), async (c) => {
     gitRepoURL: project.gitRepoURL,
   });
 
-  /*   await prisma.deployment.update({
-    where: {
-      id: deployment.id,
-    },
-    data: {
-      deploymentStatus: "PROGRESS",
-    },
-  }); */
-
   return c.json({
     message: "Deploy route has been hit.",
   });
 });
+
+deployRoutes.patch(
+  "/:id/status",
+  zValidator("param", ProjectIdSchema),
+  zValidator("json", ProjectDeployStatusSchema),
+  async (c) => {
+    const { id } = c.req.valid("param");
+    const { deploymentStatus } = c.req.valid("json");
+
+    await prisma.deployment.update({
+      where: { id },
+      data: {
+        deploymentStatus,
+      },
+    });
+
+    return c.json({
+      message: "Deployment status has been updated.",
+    });
+  }
+);
 
 export default deployRoutes;
