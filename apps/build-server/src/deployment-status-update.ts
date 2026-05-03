@@ -11,9 +11,15 @@ export async function deploymentStatusUpdate({
   deploymentId: id,
   deploymentStatus,
 }: DeploymentStatusUpdateProps) {
-  await fetch(`${API_BASE_URL}/deploy/${id}/status`, {
+  const response = await fetch(`${API_BASE_URL}/api/v1/deploy/${id}/status`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ deploymentStatus }),
   });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    console.error(`Failed to update status to ${deploymentStatus}:`, errorText);
+    throw new Error(`Status update failed: ${response.statusText}`);
+  }
 }

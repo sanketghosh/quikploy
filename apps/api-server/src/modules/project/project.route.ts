@@ -150,6 +150,14 @@ projectRoutes.put(
   }
 );
 
+/* projectRoutes.get(
+  "/:id/deployment-status",
+  zValidator("param", ProjectIdSchema),
+  async (c) => {
+
+  }
+); */
+
 projectRoutes.delete(
   "/:id",
   zValidator("param", ProjectIdSchema),
@@ -184,4 +192,5 @@ projectRoutes.delete(
     });
   }
 );
+
 export default projectRoutes;

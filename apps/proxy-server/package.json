@@ -1,0 +1,46 @@
+{
+  "name": "proxy-server",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "rimraf dist && tsc",
+    "start": "node dist/server.js",
+    "lint": "eslint . --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "github.com/sanketghosh",
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.0",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1000.0",
+    "@hono/node-server": "^1.19.4",
+    "@hono/zod-validator": "^0.7.3",
+    "axios": "^1.13.6",
+    "bullmq": "^5.71.1",
+    "dockerode": "^4.0.9",
+    "hono": "^4.9.8",
+    "ioredis": "^5.10.0",
+    "kafkajs": "^2.2.4",
+    "mime-types": "^3.0.2",
+    "random-word-slugs": "^0.1.7",
+    "socket.io": "^4.8.3",
+    "uuid": "^13.0.0",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@quikploy/better-auth": "workspace:*",
+    "@quikploy/database": "workspace:*",
+    "@quikploy/typescript-config": "workspace:*",
+    "@quikploy/queue": "workspace:*",
+    "@tsconfig/node22": "^22.0.2",
+    "@types/dockerode": "^4.0.1",
+    "@types/node": "^24.5.2",
+    "dotenv": "^17.2.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

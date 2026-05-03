@@ -52,6 +52,11 @@ const worker = new Worker(
         },
       }); */
 
+      await deploymentStatusUpdate({
+        deploymentId: deploymentId,
+        deploymentStatus: "PROGRESS",
+      });
+
       console.log("🐳 Creating Docker container...");
 
       const container = await docker.createContainer({
@@ -78,11 +83,6 @@ const worker = new Worker(
 
       console.log("▶️ Starting container...");
       await container.start();
-
-      await deploymentStatusUpdate({
-        deploymentId: deploymentId,
-        deploymentStatus: "PROGRESS",
-      });
 
       console.log("📜 Streaming container logs...");
 
