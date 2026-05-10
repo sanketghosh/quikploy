@@ -32,3 +32,8 @@ export const deleteProjectAction = async (id: string) => {
   const res = await AxiosAPI.delete(`${API_BASE_URL}/api/v1/projects/${id}`);
   return res.data;
 };
+
+export const getLatestDeploymentStatus = async (id: string) => {
+  const res = await AxiosAPI.get(`${API_BASE_URL}/api/v1/deploy/${id}/latest`);
+  return res.data.data;
+};

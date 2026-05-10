@@ -19,7 +19,7 @@ const server = serve({
   port: ProcessEnv.PORT,
 });
 
-log(`[API SERVER] is running on http://localhost:${ProcessEnv.PORT}`);
+log(`[PROXY SERVER] is running on http://localhost:${ProcessEnv.PORT}`);
 
 // graceful shutdown
 process.on("SIGINT", () => {

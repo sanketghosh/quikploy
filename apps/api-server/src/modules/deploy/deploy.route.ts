@@ -1,15 +1,18 @@
-import { authSessionMiddleware } from "@/middleware";
-import { HonoEnv } from "@/types";
-import { zValidator } from "@hono/zod-validator";
+// packages
 import { Hono } from "hono";
-import { prisma } from "@quikploy/database";
+import { zValidator } from "@hono/zod-validator";
+
+// local modules
+import { HonoEnv } from "@/types";
 import {
   DeploymentIdSchema,
   ProjectDeployStatusSchema,
   ProjectIdSchema,
-} from "./deploy.schema";
-import { NOT_FOUND } from "@/constants/http-status-code";
+} from "@/modules/deploy/deploy.schema";
+import { prisma } from "@quikploy/database";
 import { deployQueue } from "@quikploy/queue";
+import { authSessionMiddleware } from "@/middleware";
+import { NOT_FOUND } from "@/constants/http-status-code";
 
 const deployRoutes = new Hono<HonoEnv>();
 
@@ -82,6 +85,34 @@ deployRoutes.patch(
     return c.json({
       message: "Deployment status has been updated.",
     });
+  }
+);
+
+deployRoutes.get(
+  "/:id/latest",
+  zValidator("param", ProjectIdSchema),
+  async (c) => {
+    const { id: projectId } = c.req.valid("param");
+
+    const latestDeployment = await prisma.deployment.findFirst({
+      where: {
+        projectId,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+      select: {
+        id: true,
+        deploymentStatus: true,
+        createdAt: true,
+      },
+    });
+
+    if (!latestDeployment) {
+      return c.json({ message: "No deployments found." }, NOT_FOUND);
+    }
+
+    return c.json({ data: latestDeployment });
   }
 );
 

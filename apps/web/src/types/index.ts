@@ -36,3 +36,11 @@ export type ProjectDataType = {
   subdomain: string;
   customDomain: string;
 };
+
+export type DeploymentStatusType = "QUEUE" | "PROGRESS" | "READY" | "FAIL";
+
+export type LatestDeploymentStatusType = {
+  id: string;
+  deploymentStatus: DeploymentStatusType;
+  createdAt: Date;
+};

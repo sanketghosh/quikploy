@@ -1,31 +1,17 @@
 "use client";
 
 // packages
-import { type Dispatch, type SetStateAction } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-// local modules
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button, Input, PhosphorIconsSSR, Toast } from "@quikploy/ui/kumo";
 
 // components
 import {
-  ProjectSchema,
-  type ProjectFormValues,
-} from "@/pages/create/project.schema";
-import {
-  Button,
-  Input,
-  LayerCard,
-  PhosphorIconsSSR,
-  Toast,
-} from "@quikploy/ui/kumo";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
-import {
   DeploySettingsSchema,
   type DeploySettingsFormValues,
-} from "./deploy-settings.schema";
-import { updateDeploySettings } from "./deploy.action";
+} from "@/pages/deploy/deploy-settings.schema";
+import { updateDeploySettings } from "@/pages/deploy/deploy.action";
 
 type DeploySettingsFormPropsType = {
   project_name: string;

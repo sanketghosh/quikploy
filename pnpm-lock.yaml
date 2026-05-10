@@ -164,6 +164,85 @@ importers:
         specifier: ^5.9.2
         version: 5.9.3
 
+  apps/proxy-server:
+    dependencies:
+      '@aws-sdk/client-s3':
+        specifier: ^3.1000.0
+        version: 3.1000.0
+      '@hono/node-server':
+        specifier: ^1.19.4
+        version: 1.19.9(hono@4.11.4)
+      '@hono/zod-validator':
+        specifier: ^0.7.3
+        version: 0.7.6(hono@4.11.4)(zod@4.3.6)
+      axios:
+        specifier: ^1.13.6
+        version: 1.13.6
+      bullmq:
+        specifier: ^5.71.1
+        version: 5.71.1
+      dockerode:
+        specifier: ^4.0.9
+        version: 4.0.9
+      hono:
+        specifier: ^4.9.8
+        version: 4.11.4
+      ioredis:
+        specifier: ^5.10.0
+        version: 5.10.1
+      kafkajs:
+        specifier: ^2.2.4
+        version: 2.2.4
+      mime-types:
+        specifier: ^3.0.2
+        version: 3.0.2
+      random-word-slugs:
+        specifier: ^0.1.7
+        version: 0.1.7
+      socket.io:
+        specifier: ^4.8.3
+        version: 4.8.3
+      uuid:
+        specifier: ^13.0.0
+        version: 13.0.0
+      zod:
+        specifier: ^4.1.11
+        version: 4.3.6
+    devDependencies:
+      '@quikploy/better-auth':
+        specifier: workspace:*
+        version: link:../../packages/better-auth
+      '@quikploy/database':
+        specifier: workspace:*
+        version: link:../../packages/database
+      '@quikploy/queue':
+        specifier: workspace:*
+        version: link:../../packages/queue
+      '@quikploy/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@tsconfig/node22':
+        specifier: ^22.0.2
+        version: 22.0.5
+      '@types/dockerode':
+        specifier: ^4.0.1
+        version: 4.0.1
+      '@types/mime-types':
+        specifier: ^3.0.1
+        version: 3.0.1
+      '@types/node':
+        specifier: ^24.5.2
+        version: 24.10.15
+      dotenv:
+        specifier: ^17.2.2
+        version: 17.3.1
+      tsx:
+        specifier: ^4.20.5
+        version: 4.21.0
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+
   apps/web:
     dependencies:
       '@cloudflare/kumo':
@@ -4152,6 +4231,7 @@ packages:
 
   uuid@10.0.0:
     resolution: {integrity: sha512-8XkAphELsDnEGrDxUOHB3RGvXz6TeuYSGEZBOjtTtPm2lwhGBjLgOzLHB63IUWfBpNucQjND6d3AOudO+H3RWQ==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   uuid@11.1.0:

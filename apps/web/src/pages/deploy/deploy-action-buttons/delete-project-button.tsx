@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
-import { deleteProjectAction } from "./deploy.action";
+import { deleteProjectAction } from "../deploy.action";
 import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
+import type { DeploymentStatusType } from "@/types";
 
 type DeleteProjectButtonProps = {
   projectId: string;

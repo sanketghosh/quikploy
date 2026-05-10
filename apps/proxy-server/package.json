@@ -34,10 +34,11 @@
   "devDependencies": {
     "@quikploy/better-auth": "workspace:*",
     "@quikploy/database": "workspace:*",
-    "@quikploy/typescript-config": "workspace:*",
     "@quikploy/queue": "workspace:*",
+    "@quikploy/typescript-config": "workspace:*",
     "@tsconfig/node22": "^22.0.2",
     "@types/dockerode": "^4.0.1",
+    "@types/mime-types": "^3.0.1",
     "@types/node": "^24.5.2",
     "dotenv": "^17.2.2",
     "tsx": "^4.20.5",

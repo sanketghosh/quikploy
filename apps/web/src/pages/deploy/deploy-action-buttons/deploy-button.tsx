@@ -1,12 +1,17 @@
-import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
 import { useMutation } from "@tanstack/react-query";
-import { deployProjectAction } from "./deploy.action";
+import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
+import { deployProjectAction } from "@/pages/deploy/deploy.action";
+import type { DeploymentStatusType } from "@/types";
 
 type DeployButtonProps = {
   projectId: string;
+  deploymentStatus: DeploymentStatusType;
 };
 
-export function DeployButton({ projectId }: DeployButtonProps) {
+export function DeployButton({
+  projectId,
+  deploymentStatus,
+}: DeployButtonProps) {
   const mutation = useMutation({
     mutationFn: deployProjectAction,
     onSuccess: (d) => {
@@ -27,7 +32,11 @@ export function DeployButton({ projectId }: DeployButtonProps) {
       variant="primary"
       disabled={mutation.isPending}
     >
-      {mutation.isPending ? "Deploying..." : "Deploy Project"}
+      {mutation.isPending ? (
+        "Deploying..."
+      ) : (
+        <>{deploymentStatus === "READY" ? "Deploy Again" : "Deploy Project"}</>
+      )}
       <PhosphorIconsSSR.LightningIcon size={18} />
     </Button.Button>
   );
