@@ -1,7 +1,10 @@
+// packages
 import { useMutation } from "@tanstack/react-query";
+
+// local modules
+import type { DeploymentStatusType } from "@/types";
 import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
 import { deployProjectAction } from "@/pages/deploy/deploy.action";
-import type { DeploymentStatusType } from "@/types";
 
 type DeployButtonProps = {
   projectId: string;

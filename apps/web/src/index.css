@@ -27,6 +27,6 @@
 
 @layer base {
   html {
-    @apply scrollbar-hide;
+    @apply scrollbar-hide bg-kumo-base;
   }
 }

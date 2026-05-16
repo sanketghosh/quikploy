@@ -1,9 +1,13 @@
-import type { ProjectDataType } from "@/types";
-import { extractRepoSlug } from "@/utils/extract-repo-slug";
-import { stripProtocol } from "@/utils/strip-protocol";
-import { cn } from "@quikploy/ui/cn";
-import { Badge, Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
+// packages
 import { Link } from "react-router-dom";
+
+// local modules
+import { cn } from "@quikploy/ui/cn";
+import type { ProjectDataType } from "@/types";
+import { stripProtocol } from "@/utils/strip-protocol";
+import { extractRepoSlug } from "@/utils/extract-repo-slug";
+import { Badge, Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
+import { BookmarkButton } from "@/pages/dashboard/bookmark-button";
 
 type ProjectCardPropsType = {
   d: ProjectDataType;
@@ -19,19 +23,30 @@ export function ProjectCard({ d }: ProjectCardPropsType) {
         <div className="bg-kumo-brand-hover text-kumo-base flex size-10 shrink-0 items-center justify-center rounded-md text-xl font-semibold uppercase select-none">
           {d.projectName.charAt(0)}
         </div>
+
         <div className="leading-tight">
           <h1 className="line-clamp-1 text-lg font-semibold">
             {d.projectName}
           </h1>
-          <Link
-            to={d.subdomain}
-            className="text-kumo-brand-hover line-clamp-1 text-sm font-medium md:text-base"
-          >
-            {stripProtocol(d.customDomain ? d.customDomain : d.subdomain)}
-            .quikploy.com
-          </Link>
+
+          {d.deployments?.some((dep) => dep.deploymentStatus === "READY") ? (
+            <Link
+              to={`http://${d.customDomain || d.subdomain}.localhost:8080`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-kumo-brand-hover line-clamp-1 text-sm font-medium md:text-base"
+            >
+              {stripProtocol(d.customDomain ? d.customDomain : d.subdomain)}
+              .localhost:8080
+            </Link>
+          ) : (
+            <span className="text-kumo-default/50 line-clamp-1 text-sm font-medium capitalize md:text-base">
+              Deployment not found or not yet deployed.
+            </span>
+          )}
         </div>
       </div>
+
       <Badge.Badge variant="secondary" className="gap-1 text-base">
         <PhosphorIconsSSR.GithubLogoIcon />
         {extractRepoSlug(d.gitRepoURL)}
@@ -42,7 +57,6 @@ export function ProjectCard({ d }: ProjectCardPropsType) {
       </p>
 
       <div className="flex items-center justify-between">
-        {/* <Button.Button>View Deployment</Button.Button> */}
         <Link
           to={`/deploy/${d.id}`}
           className={cn(
@@ -54,11 +68,7 @@ export function ProjectCard({ d }: ProjectCardPropsType) {
           View Deployment
         </Link>
 
-        <Button.Button
-          shape="square"
-          aria-label="square-btn-star"
-          icon={<PhosphorIconsSSR.StarIcon size={18} />}
-        />
+        <BookmarkButton projectId={d.id} initialBookmarked={d.isBookmarked} />
       </div>
     </div>
   );

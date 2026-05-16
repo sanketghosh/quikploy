@@ -5,11 +5,11 @@ import { Link, useParams } from "react-router-dom";
 
 // local modules
 import type { ProjectDataType } from "@/types";
-import { getProject } from "@/pages/deploy/deploy.action";
 import { PhosphorIconsSSR } from "@quikploy/ui/kumo";
+import { getProject } from "@/pages/deploy/deploy.action";
 
 // components
-import { DeploySettingsForm } from "@/pages/deploy/deploy-settings-form";
+import { DeploySettingsForm } from "@/pages/deploy/deploy-settings-form/deploy-settings-form";
 import { DeployActionButtons } from "@/pages/deploy/deploy-action-buttons/deploy-action-buttons";
 
 export default function Deploy() {
@@ -39,18 +39,26 @@ export default function Deploy() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
-      <div className="border-kumo-interact bg-kumo-interact/15 w-full rounded-md border p-4">
+      <div className="bg-kumo-base border-kumo-ring/50 w-full rounded-xl border p-4">
         <h1 className="text-xl font-bold">{data?.projectName}</h1>
         <div className="my-4 flex flex-col space-y-1 text-sm">
-          <Link
-            to={`http://${data?.customDomain ? data.customDomain : data?.subdomain}.localhost:8080`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-kumo-brand-hover text-base font-medium hover:underline hover:underline-offset-4 md:text-lg"
-          >
-            {data?.customDomain ? data.customDomain : data?.subdomain}
-            .localhost:8080
-          </Link>
+          {data?.deployments?.some(
+            (dep) => dep.deploymentStatus === "READY",
+          ) ? (
+            <Link
+              to={`http://${data?.customDomain ? data.customDomain : data?.subdomain}.localhost:8080`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-kumo-brand-hover text-base font-medium hover:underline hover:underline-offset-4 md:text-lg"
+            >
+              {data?.customDomain ? data.customDomain : data?.subdomain}
+              .localhost:8080
+            </Link>
+          ) : (
+            <span className="text-kumo-default/50 line-clamp-1 text-sm font-medium capitalize md:text-base">
+              Deployment not found or not yet deployed.
+            </span>
+          )}
           <Link
             to={data?.gitRepoURL!}
             target="_blank"
@@ -67,9 +75,9 @@ export default function Deploy() {
         />
       </div>
       {showSettings && (
-        <div className="bg-kumo-interact/30 border-kumo-interact w-full space-y-2 rounded-md border p-4">
+        <div className="bg-kumo-base border-kumo-ring/50 w-full space-y-2 rounded-xl border p-4">
           <DeploySettingsForm
-            currentDomain={
+            currentdomain={
               data?.customDomain! ? data.customDomain! : data?.subdomain!
             }
             project_name={data?.projectName!}
@@ -80,3 +88,7 @@ export default function Deploy() {
     </div>
   );
 }
+
+/**
+ Well now I wanna fix the frontend, the way i am receiving and displaying data and all, For example now I have to create project then go to the project and deploy. For that reason can't show the deployed URL untill its done also the deployment status in deploy page. Maybe do it in the best way possible, a better UX. Where the workflow for the user will be more easier, Also if no active deployment is there on visiting that url (eg. xyz-app.localhost:8080) it will actually show a not avaialable page. Overall try to make the user experience better.
+ */

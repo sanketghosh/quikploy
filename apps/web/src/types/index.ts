@@ -35,9 +35,19 @@ export type ProjectDataType = {
   gitRepoURL: string;
   subdomain: string;
   customDomain: string;
+  deployments: DeploymentType[];
+  isBookmarked: boolean;
 };
 
 export type DeploymentStatusType = "QUEUE" | "PROGRESS" | "READY" | "FAIL";
+
+export type DeploymentType = {
+  id: string;
+  deploymentStatus: DeploymentStatusType;
+  projectId: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
 export type LatestDeploymentStatusType = {
   id: string;

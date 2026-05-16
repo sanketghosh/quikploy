@@ -24,7 +24,8 @@ model User {
   sessions      Session[]
   accounts      Account[]
 
-  projects Project[]
+  projects  Project[]
+  bookmarks Bookmark[]
 
   @@unique([email])
   @@map("users")
@@ -89,6 +90,7 @@ model Project {
   userId String
 
   deployments Deployment[]
+  bookmarks   Bookmark[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -124,6 +126,23 @@ model Log {
 
   @@index([deploymentId])
   @@map("logs")
+}
+
+model Bookmark {
+  id String @id @default(cuid())
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+
+  project   Project @relation(fields: [projectId], references: [id])
+  projectId String
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, projectId], name: "user_project_bookmark")
+  @@index([userId])
+  @@index([projectId])
+  @@map("bookmarks")
 }
 
 enum LogLevel {

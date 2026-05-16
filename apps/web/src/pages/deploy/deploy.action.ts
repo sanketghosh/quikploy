@@ -1,6 +1,10 @@
 import { API_BASE_URL } from "@/constants";
 import { AxiosAPI } from "@/lib/axios-api";
-import type { DeploySettingsFormValues } from "./deploy-settings.schema";
+import type {
+  UpdateCustomDomainValue,
+  UpdateProjectNameValue,
+} from "@/pages/deploy/update-project-settings.schema";
+import type { AxiosError } from "axios";
 
 export const getProject = async (id: string) => {
   const res = await AxiosAPI.get(`${API_BASE_URL}/api/v1/projects/${id}`);
@@ -8,17 +12,45 @@ export const getProject = async (id: string) => {
   return res.data.data;
 };
 
-type UpdateDeploySettingsProps = {
-  data: DeploySettingsFormValues;
+type UpdateProjectNameActionProps = {
+  data: UpdateProjectNameValue;
   id: string;
 };
 
-export const updateDeploySettings = async ({
+export const updateProjectNameAction = async ({
   data,
   id,
-}: UpdateDeploySettingsProps) => {
-  const res = await AxiosAPI.put(`${API_BASE_URL}/api/v1/projects/${id}`, data);
+}: UpdateProjectNameActionProps) => {
+  const res = await AxiosAPI.patch(
+    `${API_BASE_URL}/api/v1/projects/${id}/project-name`,
+    data,
+  );
   return res.data.data;
+};
+
+type UpdateProjectCustomDomainActionProps = {
+  data: UpdateCustomDomainValue;
+  id: string;
+};
+
+export const updateProjectCustomDomainAction = async ({
+  data,
+  id,
+}: UpdateProjectCustomDomainActionProps) => {
+  try {
+    const res = await AxiosAPI.patch(
+      `${API_BASE_URL}/api/v1/projects/${id}/customdomain`,
+      data,
+    );
+
+    return res.data;
+  } catch (error) {
+    const axiosError = error as AxiosError<{ message: string }>;
+
+    throw new Error(
+      axiosError.response?.data?.message || "Could not update custom domain.",
+    );
+  }
 };
 
 export const deployProjectAction = async (id: string) => {

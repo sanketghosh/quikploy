@@ -1,83 +1,63 @@
-"use client";
-
 // packages
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Button, Input, PhosphorIconsSSR, Toast } from "@quikploy/ui/kumo";
 
-// components
+// local modules
 import {
-  DeploySettingsSchema,
-  type DeploySettingsFormValues,
-} from "@/pages/deploy/deploy-settings.schema";
-import { updateDeploySettings } from "@/pages/deploy/deploy.action";
+  UpdateCustomDomainSchema,
+  type UpdateCustomDomainValue,
+} from "@/pages/deploy/update-project-settings.schema";
+import { Button, Input, PhosphorIconsSSR, Toast } from "@quikploy/ui/kumo";
+import { updateProjectCustomDomainAction } from "@/pages/deploy/deploy.action";
 
-type DeploySettingsFormPropsType = {
-  project_name: string;
-  currentDomain: string;
+type UpdateCustomDomainProps = {
+  customdomain: string;
   id: string;
 };
 
-export function DeploySettingsForm({
-  currentDomain,
-  project_name,
+export function UpdateCustomDomainForm({
   id,
-}: DeploySettingsFormPropsType) {
+  customdomain,
+}: UpdateCustomDomainProps) {
   const toast = Toast.useKumoToastManager();
   const queryClient = useQueryClient();
   // const navigate = useNavigate();
 
-  const form = useForm<DeploySettingsFormValues>({
-    resolver: zodResolver(DeploySettingsSchema),
+  const form = useForm<UpdateCustomDomainValue>({
+    resolver: zodResolver(UpdateCustomDomainSchema),
     mode: "onSubmit",
     defaultValues: {
-      project_name: project_name,
-      customdomain: currentDomain,
+      customdomain: customdomain,
     },
   });
 
   const mutation = useMutation({
-    mutationFn: updateDeploySettings,
-    onSuccess: () => {
+    mutationFn: updateProjectCustomDomainAction,
+    onSuccess: (data) => {
       toast.add({
         title: "SUCCESS!",
-        description: "Project metadata has been updated.",
+        description: data.message,
       });
       queryClient.invalidateQueries({ queryKey: ["get-project", id] });
     },
-    onError: () => {
+    onError: (error: Error) => {
       toast.add({
         title: "ERROR!",
-        description: "Could not update metadata.",
+        description: error.message,
       });
     },
   });
 
-  function handleDeployProject(data: DeploySettingsFormValues) {
+  function handleUpdateCustomDomain(data: UpdateCustomDomainValue) {
     mutation.mutate({ data, id });
   }
 
   return (
     <form
-      onSubmit={form.handleSubmit(handleDeployProject)}
+      onSubmit={form.handleSubmit(handleUpdateCustomDomain)}
       className="space-y-4"
     >
-      <Controller
-        control={form.control}
-        name="project_name"
-        render={({ field }) => (
-          <Input.Input
-            {...field}
-            type="text"
-            label="Project Name"
-            placeholder="Cool Project"
-            description="Project named should be filled."
-            error={form.formState.errors.project_name?.message}
-            disabled={mutation.isPending}
-          />
-        )}
-      />
       <Controller
         control={form.control}
         name="customdomain"
@@ -102,7 +82,7 @@ export function DeploySettingsForm({
         {mutation.isPending ? (
           <PhosphorIconsSSR.SpinnerGapIcon className="animate-spin" size={20} />
         ) : (
-          "Update Settings"
+          "Update Custom Domain"
         )}
       </Button.Button>
     </form>

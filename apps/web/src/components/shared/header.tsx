@@ -1,7 +1,12 @@
+// packages
 import { cn } from "@quikploy/ui/cn";
-import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
 import { Link } from "react-router-dom";
-import { ThemeToggle } from "./theme-toggle";
+
+// local modules
+import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
+
+// components
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 export function Header() {
   return (
