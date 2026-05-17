@@ -83,3 +83,7 @@ export default function App() {
 
   return <RouterProvider router={routes} />;
 }
+
+/**
+ Implement logs, make them with the existing stacks. The deployment logs should be visible in frontend in real time. You must persist the logs, store them in db. No need to use any dedicated log storage like clickhouse. Maybe in future or in the next itretation. For now just implement what I said.
+ */

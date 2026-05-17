@@ -9,6 +9,7 @@ import { PhosphorIconsSSR } from "@quikploy/ui/kumo";
 import { getProject } from "@/pages/deploy/deploy.action";
 
 // components
+import { DeploymentLogs } from "@/pages/deploy/deployment-logs";
 import { DeploySettingsForm } from "@/pages/deploy/deploy-settings-form/deploy-settings-form";
 import { DeployActionButtons } from "@/pages/deploy/deploy-action-buttons/deploy-action-buttons";
 
@@ -35,7 +36,9 @@ export default function Deploy() {
     return <PhosphorIconsSSR.SpinnerIcon size={20} />;
   }
 
-  // console.log(data);
+  // Find the latest deployment or active deployment to show logs for
+  const latestDeploymentObj = data?.deployments?.[data.deployments.length - 1];
+  const activeDeploymentId = latestDeploymentObj?.id;
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">
@@ -74,6 +77,11 @@ export default function Deploy() {
           showSettings={showSettings}
         />
       </div>
+
+      {activeDeploymentId && (
+        <DeploymentLogs deploymentId={activeDeploymentId} />
+      )}
+
       {showSettings && (
         <div className="bg-kumo-base border-kumo-ring/50 w-full space-y-2 rounded-xl border p-4">
           <DeploySettingsForm

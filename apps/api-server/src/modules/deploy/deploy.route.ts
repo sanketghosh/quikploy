@@ -13,6 +13,11 @@ import { prisma } from "@quikploy/database";
 import { deployQueue } from "@quikploy/queue";
 import { authSessionMiddleware } from "@/middleware";
 import { NOT_FOUND } from "@/constants/http-status-code";
+import { streamSSE } from "hono/streaming";
+import Redis from "ioredis";
+
+const redisPublisher = new Redis({ host: "127.0.0.1", port: 6379 });
+const redisSubscriber = new Redis({ host: "127.0.0.1", port: 6379 });
 
 const deployRoutes = new Hono<HonoEnv>();
 
@@ -36,7 +41,7 @@ deployRoutes.post(
     if (!project) {
       return c.json(
         { message: "Project you searching for not found." },
-        NOT_FOUND
+        NOT_FOUND,
       );
     }
 
@@ -55,8 +60,9 @@ deployRoutes.post(
 
     return c.json({
       message: "Deploy route has been hit.",
+      deploymentId: deployment.id,
     });
-  }
+  },
 );
 
 deployRoutes.patch(
@@ -85,7 +91,7 @@ deployRoutes.patch(
     return c.json({
       message: "Deployment status has been updated.",
     });
-  }
+  },
 );
 
 deployRoutes.get(
@@ -113,7 +119,65 @@ deployRoutes.get(
     }
 
     return c.json({ data: latestDeployment });
-  }
+  },
 );
+
+deployRoutes.post("/:id/logs", async (c) => {
+  const id = c.req.param("id");
+  const { log } = await c.req.json();
+
+  const savedLog = await prisma.log.create({
+    data: {
+      deploymentId: id,
+      message: log,
+      level: "INFO",
+      timestamp: new Date(),
+    },
+  });
+
+  await redisPublisher.publish(`logs:${id}`, JSON.stringify(savedLog));
+
+  return c.json({ success: true, log: savedLog });
+});
+
+deployRoutes.get("/:id/logs/stream", async (c) => {
+  const id = c.req.param("id");
+
+  return streamSSE(c, async (stream) => {
+    // Send historical logs first
+    const logs = await prisma.log.findMany({
+      where: { deploymentId: id },
+      orderBy: { timestamp: "asc" },
+    });
+    for (const log of logs) {
+      await stream.writeSSE({
+        data: JSON.stringify(log),
+      });
+    }
+
+    // Stream new logs
+    const listener = async (channel: string, message: string) => {
+      if (channel === `logs:${id}`) {
+        // Send raw JSON string directly without escaping it again or sending it as object
+        await stream.writeSSE({
+          data: message,
+        });
+      }
+    };
+
+    await redisSubscriber.subscribe(`logs:${id}`);
+    redisSubscriber.on("message", listener);
+
+    stream.onAbort(() => {
+      redisSubscriber.off("message", listener);
+      redisSubscriber.unsubscribe(`logs:${id}`);
+    });
+
+    // Keep connection alive
+    while (true) {
+      await stream.sleep(1000);
+    }
+  });
+});
 
 export default deployRoutes;

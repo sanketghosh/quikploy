@@ -9,6 +9,7 @@ import { Worker } from "bullmq";
 import Docker from "dockerode";
 import IORedis from "ioredis";
 import { deploymentStatusUpdate } from "./deployment-status-update";
+import { pushDeploymentLog } from "./deployment-log";
 
 console.log("@@@DATABASE_URL =", process.env.DATABASE_URL);
 
@@ -92,8 +93,46 @@ const worker = new Worker(
         follow: true,
       });
 
-      stream.on("data", (chunk) => {
-        console.log(`[CONTAINER]: ${chunk.toString()}`);
+      // stream.on("data", async (chunk: Buffer) => {
+      //   // Docker streams have an 8-byte header for demuxing: [type, 0, 0, 0, size1, size2, size3, size4]
+      //   // If it's a raw stream without demux we'll get control chars, let's strip first 8 bytes if they match pattern or just strip non-printables
+      //   const text = chunk.length >= 8 ? chunk.subarray(8).toString("utf8") : chunk.toString("utf8");
+      //   const cleanText = text.replace(/\x1B\[[0-9;]*[a-zA-Z]/g, '').trim();
+      //   if (!cleanText) return;
+
+      //   console.log(`[CONTAINER]: ${cleanText}`);
+      //   await pushDeploymentLog(deploymentId, cleanText);
+      // });
+
+      stream.on("data", async (chunk: Buffer) => {
+        try {
+          // remove docker stream header
+          const payload = chunk.length > 8 ? chunk.subarray(8) : chunk;
+
+          // convert safely
+          let text = payload.toString("utf8");
+
+          // remove ANSI escape codes
+          text = text.replace(/\x1B\[[0-9;]*[A-Za-z]/g, "");
+
+          // remove ALL null bytes
+          text = text.replace(/\x00/g, "");
+
+          // remove other problematic control chars
+          text = text.replace(/[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "");
+
+          // trim
+          text = text.trim();
+
+          if (!text) return;
+
+          console.log(`[CONTAINER]: ${text}`);
+
+          await pushDeploymentLog(deploymentId, text);
+        } catch (error) {
+          console.error("Failed processing log chunk");
+          console.error(error);
+        }
       });
 
       console.log("⏳ Waiting for container to finish...");
@@ -130,7 +169,7 @@ const worker = new Worker(
     connection,
     lockDuration: 10 * 60 * 1000, // 10 mins
     concurrency: 2,
-  }
+  },
 );
 
 worker.on("ready", () => {

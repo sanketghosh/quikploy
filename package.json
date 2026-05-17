@@ -12,7 +12,8 @@
     "build": "pnpm recursive run build",
     "test": "pnpm recursive run test",
     "build:better-auth": "pnpm run --filter @quikploy/better-auth build",
-    "build:database": "pnpm run --filter @quikploy/database build"
+    "build:database": "pnpm run --filter @quikploy/database build",
+    "build:build-server-image": "cd apps/build-server && pnpm run build && docker build -t quikploy-builder:latest ."
   },
   "keywords": [],
   "author": "github.com/sanketghosh",
