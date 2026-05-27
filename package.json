@@ -4,6 +4,7 @@
   "description": "Static site deployment platform built with open source tools.",
   "scripts": {
     "start:web": "pnpm --filter web dev",
+    "start:web-v1": "pnpm --filter web-v1 dev",
     "start:auth-server": "pnpm --filter auth-server dev",
     "start:api-server": "pnpm --filter api-server dev",
     "start:build-server": "pnpm --filter build-server dev",

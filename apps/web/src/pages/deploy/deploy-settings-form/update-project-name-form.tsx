@@ -4,12 +4,21 @@ import {
   type UpdateProjectNameValue,
 } from "@/pages/deploy/update-project-settings.schema";
 import { updateProjectNameAction } from "@/pages/deploy/deploy.action";
-import { Button, Input, PhosphorIconsSSR, Toast } from "@quikploy/ui/kumo";
 
 // packages
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 type UpdateProjectNameProps = {
   projectName: string;
@@ -20,7 +29,6 @@ export function UpdateProjectNameForm({
   id,
   projectName,
 }: UpdateProjectNameProps) {
-  const toast = Toast.useKumoToastManager();
   const queryClient = useQueryClient();
   // const navigate = useNavigate();
 
@@ -35,17 +43,11 @@ export function UpdateProjectNameForm({
   const mutation = useMutation({
     mutationFn: updateProjectNameAction,
     onSuccess: () => {
-      toast.add({
-        title: "SUCCESS!",
-        description: "Project name has been updated.",
-      });
+      toast.success("Project name has been updated.");
       queryClient.invalidateQueries({ queryKey: ["get-project", id] });
     },
     onError: () => {
-      toast.add({
-        title: "ERROR!",
-        description: "Could not update name.",
-      });
+      toast.error("Could not update name.");
     },
   });
 
@@ -54,35 +56,35 @@ export function UpdateProjectNameForm({
   }
 
   return (
-    <form onSubmit={form.handleSubmit(handleUpdateName)} className="space-y-4">
-      <Controller
-        control={form.control}
-        name="project_name"
-        render={({ field }) => (
-          <Input.Input
-            {...field}
-            type="text"
-            label="Project Name"
-            placeholder="Cool Project"
-            description="Project named should be filled."
-            error={form.formState.errors.project_name?.message}
-            disabled={mutation.isPending}
-          />
-        )}
-      />
+    <form
+      onSubmit={form.handleSubmit(handleUpdateName)}
+      className="space-y-4"
+      id="project-name-update-form"
+    >
+      <FieldGroup>
+        <Controller
+          name="project_name"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="project_name">Project Name</FieldLabel>
+              <Input
+                {...field}
+                id="project_name"
+                type="text"
+                aria-invalid={fieldState.invalid}
+                placeholder="own-domain"
+                autoComplete="off"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+      </FieldGroup>
 
-      <Button.Button
-        type="submit"
-        variant="primary"
-        className="flex w-full items-center justify-center"
-        disabled={mutation.isPending}
-      >
-        {mutation.isPending ? (
-          <PhosphorIconsSSR.SpinnerGapIcon className="animate-spin" size={20} />
-        ) : (
-          "Update Project Name"
-        )}
-      </Button.Button>
+      <Button type="submit" variant="default" disabled={mutation.isPending}>
+        {mutation.isPending ? <Spinner /> : "Update Project Name"}
+      </Button>
     </form>
   );
 }

@@ -49,8 +49,8 @@ export function DeploymentLogs({ deploymentId }: DeploymentLogsProps) {
   if (!deploymentId) return null;
 
   return (
-    <div className="bg-kumo-base border-kumo-ring/50 mt-4 flex h-64 flex-col overflow-hidden rounded-xl border">
-      <div className="bg-kumo-ring/10 border-kumo-ring/30 border-b px-4 py-2 text-sm font-semibold">
+    <div className="mt-4 flex h-64 flex-col overflow-hidden rounded-xl border">
+      <div className="border-b px-4 py-2 text-sm font-semibold">
         Deployment Logs
       </div>
       <div
@@ -62,7 +62,7 @@ export function DeploymentLogs({ deploymentId }: DeploymentLogsProps) {
         ) : (
           logs.map((log, i) => (
             <div key={i} className="mb-1">
-              <span className="text-kumo-brand mr-2 opacity-60">
+              <span className="mr-2 opacity-60">
                 {new Date(log.timestamp).toLocaleTimeString()}
               </span>
               {log.message}

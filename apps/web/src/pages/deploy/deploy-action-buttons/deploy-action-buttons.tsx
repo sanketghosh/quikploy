@@ -3,12 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 
 // local modules
 import type { LatestDeploymentStatusType } from "@/types";
-import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
 import { getLatestDeploymentStatus } from "@/pages/deploy/deploy.action";
 
 // components
 import { DeployButton } from "@/pages/deploy/deploy-action-buttons/deploy-button";
 import { DeleteProjectButton } from "@/pages/deploy/deploy-action-buttons/delete-project-button";
+import { IconSettings2 } from "@tabler/icons-react";
+import { cn } from "@/utils/cn";
+import { Button } from "@/components/ui/button";
 
 // components
 
@@ -43,16 +45,14 @@ export function DeployActionButtons({
     <div>
       <div>
         <div className="flex items-center gap-2">
-          <Button.Button
-            variant={showSettings ? "secondary-destructive" : "secondary"}
-            size="base"
-            shape="square"
-            aria-label="project-settings"
+          <Button
             onClick={() => setShowSettings(!showSettings)}
             type="button"
+            variant={showSettings ? "secondary" : "outline"}
+            size={"icon"}
           >
-            <PhosphorIconsSSR.GearIcon size={18} />
-          </Button.Button>
+            <IconSettings2 className="size-5" />
+          </Button>
           <DeployButton
             projectId={projectId}
             deploymentStatus={data?.deploymentStatus!}

@@ -1,22 +1,30 @@
-"use client";
+// packages
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
 
 // components
-import { Input, Button, Toast, PhosphorIconsSSR } from "@quikploy/ui/kumo";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { AuthCard } from "@/components/shared/auth-card";
 
 // local modules
-import { cn } from "@quikploy/ui/cn";
-import { type SignInFormValues, SignInSchema } from "./sign-in.schema";
-
-// packages
-import { Link, useNavigate } from "react-router-dom";
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { AuthCard } from "@/components/auth-card";
-import { signInAction } from "./sign-in.action";
-import { useMutation } from "@tanstack/react-query";
+import {
+  type SignInFormValues,
+  SignInSchema,
+} from "@/pages/sign-in/sign-in.schema";
+import { signInAction } from "@/pages/sign-in/sign-in.action";
+import { Spinner } from "@/components/ui/spinner";
 
 export function SignIn() {
-  const toast = Toast.useKumoToastManager();
   const navigate = useNavigate();
 
   const form = useForm<SignInFormValues>({
@@ -31,17 +39,12 @@ export function SignIn() {
   const mutation = useMutation({
     mutationFn: signInAction,
     onSuccess: () => {
-      toast.add({
-        title: "SUCCESS!",
-        description: "You have been signed in.",
-      });
+      toast.success("You have been signed in.");
       navigate("/");
     },
+
     onError: () => {
-      toast.add({
-        title: "FAILED!",
-        description: "Failed to sign in. Something went wrong!",
-      });
+      toast.error("Failed to sign in. Something went wrong!");
     },
   });
 
@@ -50,63 +53,63 @@ export function SignIn() {
   }
 
   return (
-    <AuthCard>
-      <form onSubmit={form.handleSubmit(handleSignIn)} className="space-y-4">
-        <Controller
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <Input.Input
-              {...field}
-              label="Email"
-              type="email"
-              placeholder="you@example.com"
-              description="Must be a valid email."
-              error={form.formState.errors.email?.message}
-              disabled={mutation.isPending}
-            />
-          )}
-        />
-        <Controller
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <Input.Input
-              {...field}
-              type="password"
-              label="Password"
-              placeholder="Dsj2238nklA66"
-              description="Minimum six characters required."
-              error={form.formState.errors.password?.message}
-              disabled={mutation.isPending}
-            />
-          )}
-        />
-        <Button.Button
-          type="submit"
-          variant="primary"
-          className="flex w-full items-center justify-center"
-          disabled={mutation.isPending}
-        >
-          {mutation.isPending ? (
-            <PhosphorIconsSSR.SpinnerGapIcon
-              className="animate-spin"
-              size={20}
-            />
-          ) : (
-            "Sign In"
-          )}
-        </Button.Button>
-      </form>
-      <Link
-        to={"/sign-up"}
-        className={cn(
-          Button.buttonVariants({ variant: "secondary" }),
-          "flex w-full items-center justify-center",
-        )}
+    <AuthCard
+      cardTitle="Quikploy Sign-In"
+      cardDesc="Enter your credentials to sign-in and continue."
+      linkText="Don't have an account ? Sign-up"
+      url="/sign-up"
+    >
+      <form
+        onSubmit={form.handleSubmit(handleSignIn)}
+        className="space-y-6"
+        id="signin-form"
       >
-        Do not have an account ? Sign Up
-      </Link>
+        <FieldGroup>
+          <Controller
+            name="email"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <Input
+                  {...field}
+                  id="email"
+                  type="email"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="johndoe@mail.com"
+                  autoComplete="off"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+          <Controller
+            name="password"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="password">Password</FieldLabel>
+                <Input
+                  {...field}
+                  id="password"
+                  type="password"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="e9136aff115ac9e65c72"
+                  autoComplete="off"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+        </FieldGroup>
+        <Button type="submit" className="w-full" disabled={mutation.isPending}>
+          {mutation.isPending ? <Spinner /> : "Sign In"}
+        </Button>
+      </form>
     </AuthCard>
   );
 }

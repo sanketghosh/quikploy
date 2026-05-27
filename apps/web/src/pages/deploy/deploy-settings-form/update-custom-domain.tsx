@@ -8,8 +8,17 @@ import {
   UpdateCustomDomainSchema,
   type UpdateCustomDomainValue,
 } from "@/pages/deploy/update-project-settings.schema";
-import { Button, Input, PhosphorIconsSSR, Toast } from "@quikploy/ui/kumo";
 import { updateProjectCustomDomainAction } from "@/pages/deploy/deploy.action";
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 type UpdateCustomDomainProps = {
   customdomain: string;
@@ -20,7 +29,6 @@ export function UpdateCustomDomainForm({
   id,
   customdomain,
 }: UpdateCustomDomainProps) {
-  const toast = Toast.useKumoToastManager();
   const queryClient = useQueryClient();
   // const navigate = useNavigate();
 
@@ -35,17 +43,11 @@ export function UpdateCustomDomainForm({
   const mutation = useMutation({
     mutationFn: updateProjectCustomDomainAction,
     onSuccess: (data) => {
-      toast.add({
-        title: "SUCCESS!",
-        description: data.message,
-      });
+      toast.success(data.message);
       queryClient.invalidateQueries({ queryKey: ["get-project", id] });
     },
     onError: (error: Error) => {
-      toast.add({
-        title: "ERROR!",
-        description: error.message,
-      });
+      toast.error(error.message);
     },
   });
 
@@ -57,34 +59,31 @@ export function UpdateCustomDomainForm({
     <form
       onSubmit={form.handleSubmit(handleUpdateCustomDomain)}
       className="space-y-4"
+      id="custom-domain-update-form"
     >
-      <Controller
-        control={form.control}
-        name="customdomain"
-        render={({ field }) => (
-          <Input.Input
-            {...field}
-            type="text"
-            label="Custom Domain"
-            placeholder="my-custom-domain"
-            description="Custom domain should be available."
-            error={form.formState.errors.customdomain?.message}
-            disabled={mutation.isPending}
-          />
-        )}
-      />
-      <Button.Button
-        type="submit"
-        variant="primary"
-        className="flex w-full items-center justify-center"
-        disabled={mutation.isPending}
-      >
-        {mutation.isPending ? (
-          <PhosphorIconsSSR.SpinnerGapIcon className="animate-spin" size={20} />
-        ) : (
-          "Update Custom Domain"
-        )}
-      </Button.Button>
+      <FieldGroup>
+        <Controller
+          name="customdomain"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="customdomain">Custom Domain</FieldLabel>
+              <Input
+                {...field}
+                id="customdomain"
+                type="text"
+                aria-invalid={fieldState.invalid}
+                placeholder="own-domain"
+                autoComplete="off"
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+      </FieldGroup>
+      <Button type="submit" variant="default" disabled={mutation.isPending}>
+        {mutation.isPending ? <Spinner /> : "Update Custom Domain"}
+      </Button>
     </form>
   );
 }

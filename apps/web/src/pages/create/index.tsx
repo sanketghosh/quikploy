@@ -1,5 +1,4 @@
 import { CreateForm } from "@/pages/create/components/create-form";
-import { useState } from "react";
 
 export default function Create() {
   return (

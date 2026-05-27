@@ -1,5 +1,3 @@
-import { PhosphorIconsSSR } from "@quikploy/ui/kumo";
-
 export function BentoGrid() {
   return (
     <section className="border-border border-b bg-white px-6 py-24 dark:bg-black">

@@ -1,12 +1,15 @@
 // packages
-import { cn } from "@quikploy/ui/cn";
 import { Link } from "react-router-dom";
+import {
+  IconRocket,
+  IconUser,
+  IconSquareRoundedPlus,
+} from "@tabler/icons-react";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "../ui/button";
+import { ThemeToggle } from "./theme-toggle";
 
 // local modules
-import { Button, PhosphorIconsSSR } from "@quikploy/ui/kumo";
-
-// components
-import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 export function Header() {
   return (
@@ -16,7 +19,7 @@ export function Header() {
           to={"/dashboard"}
           className="flex items-center gap-0.5 font-medium"
         >
-          <PhosphorIconsSSR.RocketIcon size={20} />
+          <IconRocket className="size-5" />
           Quikploy
         </Link>
 
@@ -24,26 +27,23 @@ export function Header() {
           <Link
             to={"/create"}
             className={cn(
-              Button.buttonVariants({
-                variant: "primary",
-                // size: "sm",
+              buttonVariants({
+                size: "sm",
               }),
             )}
           >
             Create
-            <PhosphorIconsSSR.ArrowUpRightIcon />
+            <IconSquareRoundedPlus className="size-4" />
           </Link>
           <Link
             to={"/profile"}
             className={cn(
-              Button.buttonVariants({
-                variant: "secondary",
-                shape: "square",
-                // size: "sm",
+              buttonVariants({
+                size: "icon-sm",
               }),
             )}
           >
-            <PhosphorIconsSSR.UserIcon size={20} />
+            <IconUser className="size-5" />
           </Link>
           <ThemeToggle />
         </div>

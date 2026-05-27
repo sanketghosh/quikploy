@@ -4,12 +4,19 @@ import type { ProjectDataType } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 
 // components
-import { ProjectCard } from "@/components/shared/project-card";
 
 // local modules
 import { useFormattedProjectData } from "@/pages/dashboard/use-formatted-project-data";
 import { getProjects } from "@/pages/dashboard/dashboard.action";
-import { Button, Input, PhosphorIconsSSR, Loader } from "@quikploy/ui/kumo";
+import {
+  IconArrowsUpDown,
+  IconBookmark,
+  IconLoader4,
+} from "@tabler/icons-react";
+import { cn } from "@/utils/cn";
+import { ProjectCard } from "@/components/shared/project-card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 type SortType = "latest" | "oldest";
 
@@ -36,42 +43,36 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div className="flex w-full items-center gap-2 md:w-2/3 2xl:w-1/2">
-        <Input.Input
+        <Input
           placeholder="Search projects..."
           className="w-full"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        <Button.Button
+        <Button
           onClick={() => setShowBookmarksOnly((prev) => !prev)}
-          icon={
-            <PhosphorIconsSSR.BookmarksIcon
-              size={20}
-              weight={showBookmarksOnly ? "fill" : "regular"}
-            />
-          }
-          shape="square"
           aria-label="bookmark-filter-btn"
-          className="shrink-0"
-          variant={showBookmarksOnly ? "destructive" : "secondary"}
-        />
+          variant={showBookmarksOnly ? "secondary" : "default"}
+          size={"icon"}
+        >
+          <IconBookmark className="size-5" />
+        </Button>
 
-        <Button.Button
+        <Button
           onClick={() =>
             setSortBy((prev) => (prev === "latest" ? "oldest" : "latest"))
           }
-          icon={<PhosphorIconsSSR.ArrowsDownUpIcon size={20} />}
-          shape="square"
           aria-label="sort-project-btn"
-          className="shrink-0"
-          variant="secondary"
-        />
+          size={"icon"}
+        >
+          <IconArrowsUpDown className="size-5" />
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {isLoading ? (
-          <Loader.Loader />
+          <IconLoader4 size={20} className="animate-spin" />
         ) : isError ? (
           <p className="txt-sm">{error?.message}</p>
         ) : filteredProjects.length === 0 ? (

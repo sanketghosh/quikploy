@@ -11,19 +11,28 @@ import {
   ProjectSchema,
   type ProjectFormValues,
 } from "@/pages/create/project.schema";
-import {
-  Button,
-  Input,
-  LayerCard,
-  PhosphorIconsSSR,
-  Toast,
-} from "@quikploy/ui/kumo";
 import { useMutation } from "@tanstack/react-query";
 import { projectCreateAction } from "../project.action";
 import { useNavigate } from "react-router-dom";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+import { toast } from "sonner";
 
 export function CreateForm() {
-  const toast = Toast.useKumoToastManager();
   const navigate = useNavigate();
 
   const form = useForm<ProjectFormValues>({
@@ -38,19 +47,13 @@ export function CreateForm() {
   const mutation = useMutation({
     mutationFn: projectCreateAction,
     onSuccess: (res) => {
-      toast.add({
-        title: "SUCCESS!",
-        description: "Your app has been created.",
-      });
+      toast.success("Your app has been created.");
 
       console.log(res.id);
       navigate(`/deploy/${res.id}`);
     },
     onError: () => {
-      toast.add({
-        title: "ERROR!",
-        description: "Couldn't create, something went wrong...",
-      });
+      toast.error("Couldn't create, something went wrong...");
     },
   });
 
@@ -59,65 +62,66 @@ export function CreateForm() {
   }
 
   return (
-    <LayerCard.LayerCard className="w-full md:w-125 lg:w-150">
-      <LayerCard.LayerCard.Secondary>
-        <div className="space-y-1">
-          <h2 className="text-lg font-medium">Start Creating</h2>
-          <p>Enter your repository URL and click create project.</p>
-        </div>
-      </LayerCard.LayerCard.Secondary>
-      <LayerCard.LayerCard.Primary>
+    <Card className="w-full md:w-125 lg:w-150">
+      <CardHeader>
+        <CardTitle className="text-lg font-medium">Start Creating</CardTitle>
+        <CardDescription>
+          Enter your repository URL and click create project.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
         <form
           onSubmit={form.handleSubmit(handleDeployProject)}
-          className="space-y-4"
+          className="space-y-6"
+          id="create-project-form"
         >
-          <Controller
-            control={form.control}
-            name="project_name"
-            render={({ field }) => (
-              <Input.Input
-                {...field}
-                type="text"
-                label="Project Name"
-                placeholder="Cool Project"
-                description="Project named should be filled."
-                error={form.formState.errors.project_name?.message}
-                disabled={mutation.isPending}
-              />
-            )}
-          />
-          <Controller
-            control={form.control}
-            name="repo_url"
-            render={({ field }) => (
-              <Input.Input
-                {...field}
-                type="url"
-                label="Repository URL"
-                placeholder="https://githost.com/username/reponame"
-                description="Must be a valid GitHub/GitLab URL."
-                error={form.formState.errors.repo_url?.message}
-                disabled={mutation.isPending}
-              />
-            )}
-          />
-          <Button.Button
-            type="submit"
-            variant="primary"
-            className="flex w-full items-center justify-center"
-            disabled={mutation.isPending}
-          >
-            {mutation.isPending ? (
-              <PhosphorIconsSSR.SpinnerGapIcon
-                className="animate-spin"
-                size={20}
-              />
-            ) : (
-              "Create"
-            )}
-          </Button.Button>
+          <FieldGroup>
+            <Controller
+              name="project_name"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="project_name">Project Name</FieldLabel>
+                  <Input
+                    {...field}
+                    id="project_name"
+                    type="text"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="Awesome App"
+                    autoComplete="off"
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+            <Controller
+              name="repo_url"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="repo_url">Repo URL</FieldLabel>
+                  <Input
+                    {...field}
+                    id="repo_url"
+                    type="url"
+                    aria-invalid={fieldState.invalid}
+                    placeholder="https://repohost.io/johndoe/awesomeapp.git"
+                    autoComplete="off"
+                  />
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+          </FieldGroup>
+          <Button type="submit" variant="default" disabled={mutation.isPending}>
+            {mutation.isPending ? <Spinner /> : "Create"}
+          </Button>
         </form>
-      </LayerCard.LayerCard.Primary>
-    </LayerCard.LayerCard>
+      </CardContent>
+    </Card>
   );
 }

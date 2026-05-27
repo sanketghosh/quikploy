@@ -1,18 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Button,
-  Input,
-  LayerCard,
-  PhosphorIconsSSR,
-  Toast,
-} from "@quikploy/ui/kumo";
 
 export function DeployedURLCard() {
   const url = "http://staticapp.localhost:3000";
   const [copied, setCopied] = useState(false);
-  const toast = Toast.useKumoToastManager();
 
   const handleCopy = async () => {
     try {

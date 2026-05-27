@@ -15,13 +15,13 @@ app.use(logger());
 app.use(
   "*",
   cors({
-    origin: ["http://localhost:5173", "*"], // replace with your origin
+    origin: ["http://localhost:5173", "http://localhost:5174", "*"], // replace with your origin
     allowHeaders: ["Content-Type", "Authorization"],
     allowMethods: ["POST", "GET", "OPTIONS", "PUT", "DELETE", "PATCH"],
     exposeHeaders: ["Content-Length"],
     maxAge: 600,
     credentials: true,
-  })
+  }),
 );
 app.onError(globalErrorHandler);
 

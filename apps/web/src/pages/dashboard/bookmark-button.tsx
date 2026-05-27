@@ -1,7 +1,14 @@
-import { useMutation } from "@tanstack/react-query";
-import { toggleBookmark } from "./dashboard.action";
-import { Button, PhosphorIconsSSR, Toast } from "@quikploy/ui/kumo";
+// packages
+import { toast } from "sonner";
 import { useState } from "react";
+import { IconBookmark } from "@tabler/icons-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+// local modules
+import { toggleBookmark } from "@/pages/dashboard/dashboard.action";
+
+// components
+import { Button } from "@/components/ui/button";
 
 type BookmarkButtonProps = {
   projectId: string;
@@ -12,7 +19,7 @@ export function BookmarkButton({
   projectId,
   initialBookmarked,
 }: BookmarkButtonProps) {
-  const toast = Toast.useKumoToastManager();
+  const queryClient = useQueryClient();
 
   const [isBookmarked, setIsBookmarked] = useState(initialBookmarked);
 
@@ -24,24 +31,19 @@ export function BookmarkButton({
       setIsBookmarked((prev) => !prev);
     },
 
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
       // sync with backend truth
       setIsBookmarked(data.bookmarked);
-
-      toast.add({
-        title: "SUCCESS!",
-        description: data.message,
+      toast.success(data.message);
+      await queryClient.invalidateQueries({
+        queryKey: ["get-projects"],
       });
     },
 
     onError: () => {
       // rollback
       setIsBookmarked((prev) => !prev);
-
-      toast.add({
-        title: "FAILED!",
-        description: "Failed to perform this action.",
-      });
+      toast.error("Failed to perform this action.");
     },
   });
 
@@ -52,18 +54,14 @@ export function BookmarkButton({
   };
 
   return (
-    <Button.Button
+    <Button
       onClick={handleToggleBookmark}
       disabled={mutation.isPending}
-      shape="square"
-      variant={isBookmarked ? "destructive" : "secondary"}
       aria-label="bookmark-project-btn"
-      icon={
-        <PhosphorIconsSSR.BookmarkIcon
-          size={20}
-          weight={isBookmarked ? "fill" : "regular"}
-        />
-      }
-    />
+      variant={isBookmarked ? "secondary" : "outline"}
+      size={"icon"}
+    >
+      <IconBookmark className="size-5" />
+    </Button>
   );
 }

@@ -19,13 +19,13 @@ app.onError(globalErrorHandler);
 app.use(
   "*",
   cors({
-    origin: ["http://localhost:5173", "*"],
+    origin: ["http://localhost:5173", "http://localhost:5174", "*"],
     allowHeaders: ["Content-Type", "Authorization"],
     allowMethods: ["POST", "GET", "OPTIONS", "PUT", "DELETE", "PATCH"],
     exposeHeaders: ["Content-Length"],
     maxAge: 600,
     credentials: true,
-  })
+  }),
 );
 
 app

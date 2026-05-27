@@ -1,17 +1,19 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
-import "@quikploy/ui/styles.css";
-import { QueryContextProvider } from "./providers/query-context.provider.tsx";
-import { Toast } from "@quikploy/ui/kumo";
+import "@/index.css";
+
+// components
+import App from "@/App.tsx";
+import { Toaster } from "@/components/ui/sonner";
+import { QueryContextProvider, ThemeProvider } from "@/providers";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <QueryContextProvider>
-      <Toast.ToastProvider>
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      <QueryContextProvider>
         <App />
-      </Toast.ToastProvider>
-    </QueryContextProvider>
+        <Toaster />
+      </QueryContextProvider>
+    </ThemeProvider>
   </StrictMode>,
 );

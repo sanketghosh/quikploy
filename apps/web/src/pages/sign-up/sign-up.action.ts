@@ -4,7 +4,6 @@ import {
   type SignUpFormValues,
 } from "@/pages/sign-up/sign-up.schema";
 import { authClient } from "@/lib/auth-client";
-import { AxiosAPI } from "@/lib/axios-api";
 
 export const signUpAction = async (payload: SignUpFormValues) => {
   const parsed = SignUpSchema.safeParse(payload);
