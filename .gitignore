@@ -1,4 +1,6 @@
-node_modules
-dist
-prompt
+node_modules/
+dist/
+prompt/
 .env
+.vscode/
+llm.md
